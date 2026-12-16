@@ -18,7 +18,7 @@ export function loadRazorpay() {
   return loader;
 }
 
-async function post(url, body) {
+export async function post(url, body) {
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -29,12 +29,12 @@ async function post(url, body) {
   return data;
 }
 
-export async function payWithRazorpay({ items, customer }) {
+export async function payWithRazorpay({ items, customer, coupon }) {
   const keyId = import.meta.env.VITE_RAZORPAY_KEY_ID;
   if (!keyId) throw new Error('Payments are not set up yet (VITE_RAZORPAY_KEY_ID is missing).');
   if (!(await loadRazorpay())) throw new Error('Could not load Razorpay. Check your connection.');
 
-  const order = await post('/api/create-order', { items, customer });
+  const order = await post('/api/create-order', { items, customer, coupon });
 
   return new Promise((resolve, reject) => {
     const rzp = new window.Razorpay({
@@ -49,7 +49,8 @@ export async function payWithRazorpay({ items, customer }) {
       theme: { color: '#1B1A18' },
       handler: async (response) => {
         try {
-          resolve(await post('/api/verify-payment', response));
+          const v = await post('/api/verify-payment', response);
+          resolve({ ...v, total: order.total, orderNumber: v.orderNumber ?? order.orderNumber });
         } catch (err) {
           reject(err);
         }

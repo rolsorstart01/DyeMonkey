@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { categories, products } from '../data/products.js';
+import { categories } from '../data/products.js';
+import { useCatalog } from '../catalog.jsx';
 import { formatINR, useCart } from '../cart.jsx';
 import { Doodle } from './Doodles.jsx';
 
@@ -13,8 +14,15 @@ function Card({ p }) {
       <p>{p.desc}</p>
       {p.price != null ? (
         <>
-          <span className="price">{formatINR(p.price)}</span>
-          <button className="add-btn" onClick={() => add(p.id)}>{inBag ? 'Add another' : 'Add to bag'}</button>
+          <span className="price">
+            {p.compareAt > p.price && <s className="was">{formatINR(p.compareAt)}</s>} {formatINR(p.price)}
+          </span>
+          {p.stock != null && p.stock > 0 && p.stock <= (p.low ?? 2) && <span className="stock-note">Only {p.stock} left</span>}
+          {p.stock === 0 ? (
+            <button className="add-btn" disabled>Sold out</button>
+          ) : (
+            <button className="add-btn" onClick={() => add(p.id)}>{inBag ? 'Add another' : 'Add to bag'}</button>
+          )}
         </>
       ) : (
         <>
@@ -44,6 +52,7 @@ export default function Collection() {
     }
   };
   const cat = categories[active];
+  const { list } = useCatalog();
 
   return (
     <section id="collection">
@@ -76,7 +85,7 @@ export default function Collection() {
         </div>
         <div className="panel active" key={cat.slug} id={`p-${cat.slug}`} role="tabpanel" aria-labelledby={`t-${cat.slug}`}>
           <div className="grid">
-            {products.filter((p) => p.category === cat.slug).map((p) => <Card key={p.id} p={p} />)}
+            {list.filter((p) => p.category === cat.slug).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)).map((p) => <Card key={p.id} p={p} />)}
           </div>
         </div>
       </div>
