@@ -69,6 +69,13 @@ function Shell({ onOut }) {
     api('/session').then(setSession).catch(() => {});
   }, []);
   useEffect(() => setMenu(false), [path]);
+  useEffect(() => {
+    if (!menu) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setMenu(false);
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  }, [menu]);
 
   let page;
   let m;
@@ -88,7 +95,9 @@ function Shell({ onOut }) {
 
   return (
     <div className="admin">
-      <aside className={`side ${menu ? 'open' : ''}`}>
+      <div className={`side-scrim ${menu ? 'show' : ''}`} onClick={() => setMenu(false)} aria-hidden="true" />
+      <aside id="admin-nav" className={`side ${menu ? 'open' : ''}`}>
+        <button className="side-x" onClick={() => setMenu(false)} aria-label="Close menu">×</button>
         <Link to="/admin" className="wordmark">Dye Monkey</Link>
         <p className="eyebrow">Atelier admin</p>
         <nav>
@@ -103,8 +112,9 @@ function Shell({ onOut }) {
       </aside>
       <div className="main">
         <header className="topbar">
-          <button className="menu-btn" onClick={() => setMenu(!menu)} aria-label="Menu">☰</button>
-          <span className="eyebrow">Dye Monkey admin</span>
+          <button className={`burger menu-btn ${menu ? 'is-open' : ''}`} onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="admin-nav"><span /><span /><span /></button>
+          <Link to="/admin" className="wordmark">Dye Monkey</Link>
+          <a className="topbar-shop" href="/" target="_blank" rel="noopener" aria-label="View shop">Shop ↗</a>
         </header>
         {session && !session.dbConfigured && (
           <div className="banner">Supabase is not connected yet, so there are no saved orders. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in <code>.env</code> and run the SQL in <code>supabase/migrations</code>. See the README.</div>

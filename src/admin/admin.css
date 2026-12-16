@@ -245,3 +245,64 @@
   .workflow .check{margin-left:0}
 }
 .orders td:nth-child(2),.orders td:nth-child(3){white-space:nowrap}
+
+/* ---------- mobile pass: drawer menu, tap targets, card tables ---------- */
+.side-scrim,.side-x,.topbar-shop{display:none}
+.two>*,.detail>*{min-width:0}
+.rank li{grid-template-columns:40px minmax(0,1fr) auto}
+.rank li>*{min-width:0;overflow-wrap:anywhere}
+.table-wrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media (max-width:820px){
+  .topbar{display:grid;grid-template-columns:44px 1fr 44px;gap:.6rem;padding:.35rem .6rem}
+  .topbar .wordmark{justify-self:center;font-size:1rem;letter-spacing:.3em;padding-left:.3em;text-decoration:none;white-space:nowrap}
+  .topbar .menu-btn{border:none;padding:0 10px;font-size:inherit}
+  .topbar-shop{display:grid;place-items:center;min-height:44px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+  .side{width:min(290px,84vw);padding:1.4rem 1.2rem;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transition:transform .35s cubic-bezier(.25,.8,.25,1),visibility 0s .35s}
+  .side.open{visibility:visible;transition:transform .35s cubic-bezier(.25,.8,.25,1)}
+  .side-x{display:grid;place-items:center;position:absolute;top:.6rem;right:.5rem;width:44px;height:44px;background:none;border:none;font-size:1.8rem;font-weight:300;line-height:1;cursor:pointer;color:var(--ink)}
+  .side-scrim{display:block;position:fixed;inset:0;background:rgba(27,26,24,.32);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s}
+  .side-scrim.show{opacity:1;pointer-events:auto}
+  .side nav a{min-height:48px;display:flex;align-items:center;font-size:.74rem}
+  .side-foot a,.side-foot .link{min-height:44px;display:inline-flex;align-items:center}
+
+  /* touch sizes */
+  .admin .btn,.login .btn{min-height:44px}
+  .admin .btn.sm{min-height:40px}
+  .seg button,.tabs-row button{min-height:44px}
+  .admin input:not([type=checkbox]),.admin select,.admin textarea,.login input{font-size:16px;min-height:44px}
+  .admin input[type=checkbox]{width:20px;height:20px}
+  .admin button.link,.admin a.link,.admin td .link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .35rem}
+  .admin button.star{min-width:44px;min-height:44px}
+  .admin a[href^="mailto:"],.admin a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
+  .login a.muted{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+  .admin .apanel-head .link,.admin .crumbs a,.page-head .eyebrow a{display:inline-flex;align-items:center;min-height:44px}
+  .seg{display:flex;width:100%;overflow-x:auto}
+  .seg button{flex:1 0 auto}
+  .page-head .actions{width:100%}
+  .page-head .actions>.btn{flex:1}
+}
+@media (max-width:640px){
+  .two,.grid3,.grid4,.admin .grid2{grid-template-columns:1fr}
+  .queue{gap:.6rem}
+  .apanel{padding:1.1rem 1rem}
+  .admin h1{font-size:1.6rem}
+
+  /* orders table becomes a stack of cards, whole card opens the order */
+  .table.orders thead{display:none}
+  .table.orders,.table.orders tbody{display:block}
+  .table.orders tr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:.6rem;row-gap:.25rem;padding:.9rem .9rem .9rem .5rem;border-bottom:1px solid var(--hairline);position:relative}
+  .table.orders td{padding:0;border:none;min-width:0}
+  .table.orders td:nth-child(1){grid-row:1/span 4;display:flex;align-items:flex-start;justify-content:center;padding-top:.1rem;position:relative;z-index:2}
+  .table.orders td:nth-child(1) input{margin:0}
+  .table.orders td:nth-child(2){grid-column:2;grid-row:1}
+  .table.orders td:nth-child(9){grid-column:3;grid-row:1;font-weight:500}
+  .table.orders td:nth-child(4){grid-column:2;grid-row:2}
+  .table.orders td:nth-child(6){grid-column:3;grid-row:2;justify-self:end}
+  .table.orders td:nth-child(3){grid-column:2;grid-row:3;font-size:.8rem}
+  .table.orders td:nth-child(7){grid-column:3;grid-row:3;justify-self:end}
+  .table.orders td:nth-child(8){grid-column:2/span 2;grid-row:4;font-size:.8rem}
+  .table.orders td:nth-child(8) small{display:inline;margin-left:.4rem}
+  .table.orders td:nth-child(5){display:none}
+  .table.orders td:nth-child(2) a::after{content:'';position:absolute;inset:0;z-index:1}
+  .table.orders td:nth-child(2) .src{margin-left:.4rem}
+}
