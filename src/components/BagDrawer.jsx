@@ -174,6 +174,7 @@ export default function BagDrawer() {
               <button className="btn btn-solid wide" disabled={busy}>{busy ? 'Opening Razorpay…' : `Pay ${formatINR(toPay)}`}</button>
               <button type="button" className="link back" onClick={() => setStep('bag')}>Back to bag</button>
               <p className="secure">Secure payment by Razorpay · UPI, cards, netbanking & wallets</p>
+              <p className="secure">By paying you agree to our <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
             </div>
           </form>
         )}

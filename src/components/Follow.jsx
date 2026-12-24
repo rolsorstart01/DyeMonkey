@@ -24,6 +24,9 @@ export function Footer() {
       <div className="rows">
         <span>© {new Date().getFullYear()} Dye Monkey · Hand-dyed with love by Anusha &amp; Anika</span>
         <span>Instagram — <a href="https://www.instagram.com/dye_monkey" target="_blank" rel="noopener">@DYE_MONKEY</a></span>
+        <span className="legal-links">
+          <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/refunds">Refunds &amp; Shipping</a> · <a href="/track">Track order</a>
+        </span>
       </div>
     </footer>
   );
