@@ -27,7 +27,7 @@ Copy `.env.example` to `.env` and fill it in. Never commit `.env`.
 | `RAZORPAY_KEY_SECRET` | Razorpay Key Secret. **Server only.** | Yes |
 | `SUPABASE_URL` | Supabase Project URL | Yes, to save orders |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service_role / secret key. **Server only.** Bypasses RLS. | Yes, to save orders |
-| `ADMIN_PASSWORD` | Admin panel password, checked on the server only. Example uses `Test@123`. **Change it before going live.** | Yes |
+| `ADMIN_PASSWORD` | Admin panel password, checked on the server only. Use a long, unique password (16+ characters). | Yes |
 | `ADMIN_SESSION_SECRET` | Long random string that signs admin sessions. Generate with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` | Strongly recommended |
 | `ADMIN_SESSION_HOURS` | How long a sign-in lasts (default 12) | Optional |
 | `RAZORPAY_WEBHOOK_SECRET` | Webhook secret (see below) | Optional |
@@ -90,7 +90,7 @@ a live Shiprocket account yet. Try it on one order first.
   `/api/admin/login`; the server compares it in constant time and returns a signed token
   that expires. Every admin API call checks that token. 5 wrong passwords from one IP
   lock sign-in for 15 minutes, and every attempt is in the Activity log.
-- **`Test@123` is weak. Change `ADMIN_PASSWORD` to a long, unique password before the site goes live**, and set `ADMIN_SESSION_SECRET`.
+- **Set `ADMIN_PASSWORD` to a long, unique password before the site goes live**, and set `ADMIN_SESSION_SECRET`.
 - The Supabase service key and Razorpay secret never reach the browser. All tables have
   Row Level Security on with no public policies, so the public Supabase key can't read
   orders or customer details.
