@@ -1,17 +1,20 @@
-// Admin API client. The session token lives in sessionStorage (cleared when the tab
-// closes). The password itself is only ever sent once, to /api/admin/login.
-const KEY = 'dm-admin-token';
+// Admin API client. The session itself is an HttpOnly cookie set by the server, so
+// no script on the page can read it. sessionStorage only keeps a "signed in" flag to
+// pick the first screen; it is not a credential. The password is only ever sent once,
+// to /api/admin/login.
+const KEY = 'dm-admin-signed-in';
 let onSignedOut = () => {};
 
 export const auth = {
   get token() {
     return sessionStorage.getItem(KEY);
   },
-  set(token) {
-    sessionStorage.setItem(KEY, token);
+  set() {
+    sessionStorage.setItem(KEY, '1');
   },
   clear() {
     sessionStorage.removeItem(KEY);
+    fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
   },
   onSignedOut(fn) {
     onSignedOut = fn;
@@ -21,11 +24,12 @@ export const auth = {
 export async function api(path, { method = 'GET', body } = {}) {
   const res = await fetch(`/api/admin${path}`, {
     method,
-    headers: { 'Content-Type': 'application/json', ...(auth.token ? { Authorization: `Bearer ${auth.token}` } : {}) },
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   });
   if (res.status === 401 && path !== '/login') {
-    auth.clear();
+    sessionStorage.removeItem(KEY);
     onSignedOut();
   }
   const data = await res.json().catch(() => ({}));
@@ -35,7 +39,7 @@ export async function api(path, { method = 'GET', body } = {}) {
 
 // CSV downloads need the auth header, so fetch as a blob.
 export async function download(path, filename) {
-  const res = await fetch(`/api/admin${path}`, { headers: { Authorization: `Bearer ${auth.token}` } });
+  const res = await fetch(`/api/admin${path}`, { credentials: 'same-origin' });
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Export failed');
   const url = URL.createObjectURL(await res.blob());
   const a = Object.assign(document.createElement('a'), { href: url, download: filename });

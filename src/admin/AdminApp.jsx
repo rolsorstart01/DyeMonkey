@@ -21,8 +21,8 @@ function Login({ onIn }) {
     setBusy(true);
     setError('');
     try {
-      const { token } = await api('/login', { method: 'POST', body: { password } });
-      auth.set(token);
+      await api('/login', { method: 'POST', body: { password } });
+      auth.set();
       onIn();
     } catch (err) {
       setError(err.message);

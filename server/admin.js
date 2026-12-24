@@ -3,7 +3,7 @@
 import express from 'express';
 import { products, productById, categories } from '../src/data/products.js';
 import { STATUSES, canMove, trackingUrl, COURIERS } from '../src/shared/fulfilment.js';
-import { checkPassword, clearFailures, issueToken, loginAllowed, recordFailure, requireAdmin } from './lib/auth.js';
+import { checkPassword, clearFailures, clearSessionCookie, issueToken, loginAllowed, recordFailure, requireAdmin, setSessionCookie } from './lib/auth.js';
 import { audit, clearInventoryCache, clearSettingsCache, db, dbConfigured, getInventory, getSettings, q, requireDb } from './lib/db.js';
 import { clean, effectiveProduct } from './lib/pricing.js';
 import { razorpay } from './lib/razorpay.js';
@@ -37,8 +37,15 @@ admin.post('/login', wrap(async (req, res) => {
   }
   clearFailures(ip);
   await audit(ACTOR, 'login', 'admin', null, null, ip);
-  res.json(issueToken());
+  const { token, expiresInHours } = issueToken();
+  setSessionCookie(req, res, token);
+  res.json({ ok: true, expiresInHours });
 }));
+
+admin.post('/logout', (req, res) => {
+  clearSessionCookie(req, res);
+  res.json({ ok: true });
+});
 
 admin.use(requireAdmin);
 
