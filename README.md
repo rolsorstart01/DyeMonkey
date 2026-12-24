@@ -87,8 +87,9 @@ a live Shiprocket account yet. Try it on one order first.
 ## Security
 
 - The admin password is only in the server's `.env`. The browser sends it once to
-  `/api/admin/login`; the server compares it in constant time and returns a signed token
-  that expires. Every admin API call checks that token. 5 wrong passwords from one IP
+  `/api/admin/login`; the server compares it in constant time and sets a signed, expiring
+  token in an HttpOnly, Secure, SameSite=Strict cookie that page scripts can't read. Every
+  admin API call checks that token. 5 wrong passwords from one IP
   lock sign-in for 15 minutes, and every attempt is in the Activity log.
 - **Set `ADMIN_PASSWORD` to a long, unique password before the site goes live**, and set `ADMIN_SESSION_SECRET`.
 - The Supabase service key and Razorpay secret never reach the browser. All tables have
