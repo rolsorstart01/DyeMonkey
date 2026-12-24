@@ -87,6 +87,9 @@ export function printDocs(kind, docs, settings) {
   const w = window.open('', '_blank', 'width=900,height=1000');
   if (!w) return alert('Allow pop-ups for this site to print.');
   const body = docs.map(({ order, items }) => KINDS[kind](order, items, settings.store || {}, settings.shipping || {})).join('');
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${TITLES[kind]} · ${docs.map((x) => x.order.order_number).join(', ')}</title><style>${BASE_CSS}</style></head><body>${body}<script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))<\/script></body></html>`);
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${TITLES[kind]} · ${esc(docs.map((x) => x.order.order_number).join(', '))}</title><style>${BASE_CSS}</style></head><body>${body}</body></html>`);
   w.document.close();
+  // Print from here rather than an inline <script>, which the Content Security Policy blocks.
+  const fonts = w.document.fonts?.ready ?? Promise.resolve();
+  fonts.then(() => setTimeout(() => w.print(), 300));
 }

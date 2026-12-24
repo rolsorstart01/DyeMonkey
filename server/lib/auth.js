@@ -54,9 +54,36 @@ export function recordFailure(ip) {
 }
 export const clearFailures = (ip) => attempts.delete(ip);
 
+// The session token travels in an HttpOnly cookie, so page scripts can never read it.
+// SameSite=Strict keeps other sites from sending it, and Path limits it to the admin API.
+export const COOKIE = 'dm_admin';
+const COOKIE_PATH = '/api/admin';
+
+function cookieAttrs(req, maxAgeSeconds) {
+  const secure = req.secure || process.env.VERCEL ? '; Secure' : '';
+  return `; Path=${COOKIE_PATH}; HttpOnly; SameSite=Strict; Max-Age=${maxAgeSeconds}${secure}`;
+}
+
+export function setSessionCookie(req, res, token) {
+  res.setHeader('Set-Cookie', `${COOKIE}=${token}${cookieAttrs(req, TTL_HOURS * 3600)}`);
+}
+
+export function clearSessionCookie(req, res) {
+  res.setHeader('Set-Cookie', `${COOKIE}=${cookieAttrs(req, 0)}`);
+}
+
+function readCookie(req, name) {
+  for (const part of String(req.get('cookie') || '').split(';')) {
+    const i = part.indexOf('=');
+    if (i > 0 && part.slice(0, i).trim() === name) return part.slice(i + 1).trim();
+  }
+  return '';
+}
+
 export function requireAdmin(req, res, next) {
-  const header = req.get('authorization') || '';
-  const session = verifyToken(header.replace(/^Bearer\s+/i, ''));
+  // Cookie first; a Bearer header is still accepted for scripts and older tabs.
+  const header = (req.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  const session = verifyToken(readCookie(req, COOKIE) || header);
   if (!session) return res.status(401).json({ error: 'Please sign in again.' });
   req.admin = session;
   next();

@@ -340,3 +340,15 @@ html{overflow-x:clip}
   .wordmark{font-size:1rem;letter-spacing:.24em;padding-left:.24em}
   .bag-word{display:none}
 }
+
+/* ---------- Legal pages (/terms, /privacy, /refunds) ---------- */
+.legal{padding:9rem 1.5rem 5rem}
+.legal-inner{max-width:760px;margin:auto}
+.legal h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);letter-spacing:.06em;margin-bottom:1.6rem}
+.legal h2{font-family:var(--serif);font-weight:500;font-size:1.3rem;letter-spacing:.04em;margin:2rem 0 .6rem}
+.legal p,.legal li{margin-bottom:.8rem}
+.legal ul{padding-left:1.2rem}
+.legal a{color:var(--ink)}
+.legal-draft{border:1px solid var(--ink);padding:.8rem 1rem;font-size:.85rem;letter-spacing:.04em;margin-bottom:2rem}
+footer .legal-links a{margin:0 .2rem}
+.secure a{color:inherit}

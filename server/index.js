@@ -11,6 +11,7 @@ import { store, razorpayWebhook } from './store.js';
 import { admin } from './admin.js';
 import { dbConfigured } from './lib/db.js';
 import { razorpay } from './lib/razorpay.js';
+import { rateLimit, securityHeaders } from './lib/security.js';
 
 const PORT = Number(process.env.PORT) || 5000;
 const app = express();
@@ -25,11 +26,15 @@ const origins = [
 ].filter(Boolean).map((s) => s.trim());
 app.use('/api', cors({ origin: (o, cb) => cb(null, !o || origins.includes(o)) }));
 
-app.use((_req, res, next) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  next();
-});
+app.use(securityHeaders);
+
+// Per-IP limits on the public endpoints that cost money or can be used to guess data.
+const MIN = 60_000;
+app.use('/api/create-order', rateLimit({ name: 'create-order', max: 15, windowMs: 10 * MIN }));
+app.use('/api/verify-payment', rateLimit({ name: 'verify', max: 30, windowMs: 10 * MIN }));
+app.use('/api/quote', rateLimit({ name: 'quote', max: 60, windowMs: MIN }));
+app.use('/api/track', rateLimit({ name: 'track', max: 20, windowMs: 15 * MIN, message: 'Too many lookups. Please try again in 15 minutes.' }));
+app.use('/api/admin/login', rateLimit({ name: 'admin-login', max: 20, windowMs: 15 * MIN }));
 
 // Webhook needs the raw body for its signature, so it comes before express.json.
 app.post('/api/razorpay/webhook', express.raw({ type: 'application/json', limit: '200kb' }), razorpayWebhook);
