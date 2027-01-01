@@ -7,7 +7,7 @@ Measured without a browser lab (PageSpeed API quota was used up), so these are b
 | | Before | After |
 |---|---|---|
 | Third-party hosts before first paint | 2 (fonts.googleapis.com, fonts.gstatic.com) | 0 |
-| Render-blocking font CSS | 1 cross-origin request (~29 KB, ~2 KB gzip) | none (3 @font-face rules in the bundle) |
+| Render-blocking font CSS | 1 cross-origin request (~15 KB, ~1 KB gzip) | none (3 @font-face rules in the bundle) |
 | Font files | 3 woff2, ~98 KB, discovered after the Google CSS loads | same 3 woff2 from this site, the 2 above the fold preloaded |
 | Favicon | 404 on every visit | 1 small SVG |
 | Repeat-visit caching | images and fonts revalidated every visit | fonts cached 1 year, images 7 days |
