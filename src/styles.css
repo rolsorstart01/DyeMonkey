@@ -1,3 +1,8 @@
+/* Self-hosted fonts (latin subset, variable weights) — same families as before, no Google Fonts request */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/CormorantGaramond-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 400;font-display:swap;src:url(/fonts/CormorantGaramond-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/Jost-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* Design carried over from the original Dye Monkey page */
 :root{
   --porcelain:#FBF9F5;
@@ -19,6 +24,8 @@
   --washD:linear-gradient(100deg,var(--roseD),var(--butterD),var(--sageD),var(--skyD),var(--lilacD));
   --serif:'Cormorant Garamond',serif;
   --sans:'Jost',sans-serif;
+  --ease-expo:cubic-bezier(0.16,1,0.3,1);
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -56,8 +63,9 @@ h1.hero-title .tint{background:var(--washD);-webkit-background-clip:text;backgro
 .hero-tag{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.25rem,2.4vw,1.65rem);color:var(--stone)}
 .hero-copy{max-width:34rem;margin:1.6rem auto 2.8rem;color:var(--stone);font-weight:300}
 .btn-row{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
-.btn{font-family:var(--sans);font-weight:400;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;padding:1.05rem 2.6rem;border:1px solid var(--ink);background:transparent;color:var(--ink);transition:background .4s ease,color .4s ease}
+.btn{font-family:var(--sans);font-weight:400;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;padding:1.05rem 2.6rem;border:1px solid var(--ink);background:transparent;color:var(--ink);transition:background .4s ease,color .4s ease,transform .14s var(--ease-out)}
 .btn:hover{background:var(--wash);border-color:transparent;color:var(--ink)}
+.btn:active,.add-btn:active{transform:scale(.97)}
 .btn-solid{background:var(--ink);color:var(--porcelain)}
 .btn-solid:hover{background:var(--wash);color:var(--ink)}
 
@@ -176,6 +184,19 @@ footer .rows{display:flex;flex-direction:column;gap:.7rem;align-items:center}
   .grid{gap:2.2rem 1.4rem;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
   .hero{padding:6rem 1.25rem 5.5rem}
 }
+
+/* Hero load sequence: runs once on the home page after fonts load (see main.jsx); skipped under reduced motion */
+.hero-mask{display:block;overflow:hidden;padding:.04em 0}
+.hero-rise{display:block}
+html.intro .hero-inner>:not(.hero-title):not(.dye-line){opacity:0;transform:translateY(22px)}
+html.intro .hero-rise{transform:translateY(106%)}
+html.intro .hero-inner>.dye-line{transform:scaleX(0)}
+html.intro.intro-go .hero-inner>*,html.intro.intro-go .hero-rise{opacity:1;transform:none;transition:opacity .9s var(--ease-expo),transform 1.05s var(--ease-expo)}
+html.intro.intro-go .hero-rise{transition-delay:.1s}
+html.intro.intro-go .hero-inner>.dye-line{transition-delay:.42s}
+html.intro.intro-go .hero-tag{transition-delay:.5s}
+html.intro.intro-go .hero-copy{transition-delay:.58s}
+html.intro.intro-go .btn-row{transition-delay:.66s}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -186,7 +207,7 @@ footer .rows{display:flex;flex-direction:column;gap:.7rem;align-items:center}
 .bag-btn{position:absolute;right:1.5rem;top:50%;transform:translateY(-40%);font-family:var(--sans);font-weight:400;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);padding:.55rem 1rem;cursor:pointer;display:flex;align-items:center;gap:.6rem;transition:background .4s ease}
 .bag-btn:hover{background:var(--wash);border-color:transparent}
 .bag-count{display:inline-grid;place-items:center;min-width:1.4rem;height:1.4rem;border-radius:50%;background:var(--ink);color:var(--porcelain);font-size:.66rem;letter-spacing:0}
-.add-btn{display:block;width:100%;margin-top:.9rem;text-align:center;font-family:var(--sans);font-weight:400;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:.8rem 1rem;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .4s ease,color .4s ease}
+.add-btn{display:block;width:100%;margin-top:.9rem;text-align:center;font-family:var(--sans);font-weight:400;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:.8rem 1rem;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .4s ease,color .4s ease,transform .14s var(--ease-out)}
 .add-btn:hover{background:var(--wash);border-color:transparent}
 a.add-btn{border-color:var(--hairline);color:var(--stone)}
 

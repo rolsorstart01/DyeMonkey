@@ -13,7 +13,7 @@ export default function Hero() {
         <Doodle kind="arrow" className="d-arrow1" />
         <div className="hero-inner">
           <span className="eyebrow">Est. 2023 · Handmade in India</span>
-          <h1 className="hero-title">Dye <span className="tint">Monkey</span></h1>
+          <h1 className="hero-title"><span className="hero-mask"><span className="hero-rise">Dye <span className="tint">Monkey</span></span></span></h1>
           <hr className="dye-line" />
           <p className="hero-tag">Hand-dyed. Heart-made. Planet-kind.</p>
           <p className="hero-copy">

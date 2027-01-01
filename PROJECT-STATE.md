@@ -17,10 +17,11 @@ Hand-dyed bags, cushions, lamp covers and resortwear shop with Razorpay checkout
 ## Open before launch
 - Razorpay live keys and webhook secret (owner's KYC).
 - Policy pages still have blanks; add a contact page.
-- Custom domain; add it to CORS_ORIGINS and PUBLIC_SITE_URL.
+- Custom domain; add it to CORS_ORIGINS and PUBLIC_SITE_URL, and replace dyemonkey.vercel.app in index.html (og tags), robots.txt and sitemap.xml.
 - Set stock per piece and the shipping fee in Admin.
 
 ## Last changes
+- 2027-01-01: speed and polish branch site-speed-polish: self-hosted fonts, hero load sequence, share image, favicon, robots/sitemap, cache headers (preview, not merged).
 - 2027-01-01: daily Vercel schedule `keep-database-awake` calls GET /api/catalog at 03:30 UTC (9:00 AM IST), which reads the database.
 - 2027-01-01: database woken; Dec 24 hardening migration applied.
 - 2026-12-24: security headers, cookie sessions, rate limits, legal page drafts (#1).
