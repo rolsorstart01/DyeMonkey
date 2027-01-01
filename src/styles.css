@@ -186,7 +186,7 @@ footer .rows{display:flex;flex-direction:column;gap:.7rem;align-items:center}
 }
 
 /* Hero load sequence: runs once on the home page after fonts load (see main.jsx); skipped under reduced motion */
-.hero-mask{display:block;overflow:hidden;padding:.04em 0}
+.hero-mask{display:block;overflow:hidden;padding:.04em 0;margin:-.04em 0}
 .hero-rise{display:block}
 html.intro .hero-inner>:not(.hero-title):not(.dye-line){opacity:0;transform:translateY(22px)}
 html.intro .hero-rise{transform:translateY(106%)}
