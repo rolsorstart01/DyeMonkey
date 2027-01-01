@@ -8,6 +8,13 @@
       "includeFiles": "src/{data,shared}/**"
     }
   },
+  "schedules": {
+    "keep-database-awake": {
+      "schedule": "30 3 * * *",
+      "path": "/api/catalog",
+      "requestMethod": "GET"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
